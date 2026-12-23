@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - "feat/**"
+      - "infra/**"
+      - "ci/**"
+      - "fix/**"
+      - "docs/**"
+      - "chore/**"
+      - "release/**"
+      - "hotfix/**"
+  pull_request:
+    branches:
+      - main
+      - develop
+      - "release/**"
+
+permissions:
+  contents: read
+
+jobs:
+  repo-hygiene:
+    name: Repository Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyYAML
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: Verify repository rules
+        run: python3 scripts/verify_repo.py
+
+      - name: Validate Docker Compose config (if present)
+        run: |
+          if [ -f infrastructure/docker-compose.yml ]; then
+            docker compose -f infrastructure/docker-compose.yml config --quiet
+          else
+            echo "No infrastructure/docker-compose.yml yet; skipping."
+          fi
+
+      - name: Lint shell scripts (if present)
+        run: |
+          mapfile -t sh_files < <(find . -path ./.git -prune -o -name '*.sh' -print)
+          if [ "${#sh_files[@]}" -gt 0 ]; then
+            shellcheck "${sh_files[@]}"
+          else
+            echo "No shell scripts yet; skipping."
+          fi
+
+  python-quality:
+    name: Python Lint & Format
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Python files with Ruff
+        run: |
+          mapfile -t py_files < <(find . -path ./.git -prune -o -name '*.py' -print)
+          if [ "${#py_files[@]}" -gt 0 ]; then
+            python3 -m pip install --quiet ruff
+            ruff check "${py_files[@]}"
+            ruff format --check "${py_files[@]}"
+          else
+            echo "No Python files yet; skipping."
+          fi
