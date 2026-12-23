@@ -18,7 +18,7 @@ services:
       - "5432:5432"
     volumes:
       - timescaledb-data:/var/lib/postgresql/data
-      - ./01_init_schemas.sql:/docker-entrypoint-initdb.d/01_init_schemas.sql:ro
+      - ./01_init_timescaledb.sql:/docker-entrypoint-initdb.d/01_init_timescaledb.sql:ro
     networks:
       - lakehouse-net
     restart: unless-stopped
