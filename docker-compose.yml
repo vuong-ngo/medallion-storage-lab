@@ -1,0 +1,12 @@
+name: medallion-storage-lab
+
+include:
+  - path: ./infrastructure/seaweedfs/docker-compose.yml
+  # - path: ./infrastructure/postgres/docker-compose.yml       # infra/timescaledb-schema
+  # - path: ./src/etl/docker-compose.yml                       # feat/revenue-medallion-etl
+  # - path: ./infrastructure/observability/docker-compose.yml  # infra/observability-stack
+
+networks:
+  lakehouse-net:
+    name: lakehouse-net
+    driver: bridge
