@@ -47,16 +47,16 @@ medallion-storage-lab/
 │   ├── SCOPE.md
 │   └── TOOLING_AND_RULES.md
 ├── infrastructure/                 # Declarative infrastructure & observability configs
-│   ├── seaweedfs/                  # SeaweedFS compose, S3 IAM template & init scripts
-│   ├── postgres/                   # TimescaleDB compose, schema & hypertable init SQL
-│   └── observability/              # Observability compose (Prometheus, exporter, Grafana)
+│   ├── seaweedfs/                  # compose.seaweedfs.yml, S3 IAM template & init scripts
+│   ├── postgres/                   # compose.timescaledb.yml, schema & hypertable init SQL
+│   └── observability/              # compose.observability.yml (Prometheus, exporter, Grafana)
 │       ├── exporter/               # Docker container & error-code exporter
 │       ├── prometheus/             # Prometheus scrape configuration
 │       └── grafana/
 │           ├── provisioning/       # Auto-provisioned datasources & provider
 │           └── dashboards/         # Dashboard JSON definitions
 ├── src/                            # Application & data pipeline source code
-│   └── etl/                        # ETL compose, revenue generator & tiering manager
+│   └── etl/                        # compose.etl.yml, revenue generator & tiering manager
 ├── scripts/                        # Reusable helper commands (verify, capture, cleanup)
 │   └── verify_repo.py              # Stdlib-only verifier (secrets, links, JSON/YAML)
 ├── deliverables/                   # Final submission evidence & reports

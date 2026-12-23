@@ -176,7 +176,7 @@ services:
   seaweed-s3:
     image: chrislusf/seaweedfs:latest
     container_name: seaweed-s3
-    entrypoint: ["/bin/sh", "/etc/seaweedfs/start_s3.sh"]
+    entrypoint: ["/bin/sh", "/etc/seaweedfs/start_seaweedfs_s3.sh"]
     environment:
       S3_ACCESS_KEY: ${S3_ACCESS_KEY:-replace_with_s3_access_key}
       S3_SECRET_KEY: ${S3_SECRET_KEY:-replace_with_s3_secret_key}
@@ -184,7 +184,7 @@ services:
       - "8333:8333"
       - "9327:9327"
     volumes:
-      - ./start_s3.sh:/etc/seaweedfs/start_s3.sh:ro
+      - ./start_seaweedfs_s3.sh:/etc/seaweedfs/start_seaweedfs_s3.sh:ro
     networks:
       - lakehouse-net
     depends_on:
@@ -205,9 +205,9 @@ services:
   seaweed-init:
     image: chrislusf/seaweedfs:latest
     container_name: seaweed-init
-    entrypoint: ["/bin/sh", "/etc/seaweedfs/init_cluster.sh"]
+    entrypoint: ["/bin/sh", "/etc/seaweedfs/init_seaweedfs_tiers.sh"]
     volumes:
-      - ./init_cluster.sh:/etc/seaweedfs/init_cluster.sh:ro
+      - ./init_seaweedfs_tiers.sh:/etc/seaweedfs/init_seaweedfs_tiers.sh:ro
     networks:
       - lakehouse-net
     depends_on:
