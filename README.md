@@ -47,16 +47,16 @@ medallion-storage-lab/
 │   ├── SCOPE.md
 │   └── TOOLING_AND_RULES.md
 ├── infrastructure/                 # Declarative infrastructure & observability configs
-│   ├── seaweedfs/                  # S3 IAM identity config & routing scripts
-│   ├── postgres/                   # TimescaleDB schema & hypertable init SQL
-│   └── observability/
+│   ├── seaweedfs/                  # compose.seaweedfs.yml, S3 IAM template & init scripts
+│   ├── postgres/                   # compose.timescaledb.yml, schema & hypertable init SQL
+│   └── observability/              # compose.observability.yml (Prometheus, exporter, Grafana)
 │       ├── exporter/               # Docker container & error-code exporter
 │       ├── prometheus/             # Prometheus scrape configuration
 │       └── grafana/
 │           ├── provisioning/       # Auto-provisioned datasources & provider
 │           └── dashboards/         # Dashboard JSON definitions
 ├── src/                            # Application & data pipeline source code
-│   └── etl/                        # Revenue generator, Medallion ETL & tiering manager
+│   └── etl/                        # compose.etl.yml, revenue generator & tiering manager
 ├── scripts/                        # Reusable helper commands (verify, capture, cleanup)
 │   └── verify_repo.py              # Stdlib-only verifier (secrets, links, JSON/YAML)
 ├── deliverables/                   # Final submission evidence & reports
@@ -67,6 +67,7 @@ medallion-storage-lab/
 ├── .gitignore
 ├── .pre-commit-config.yaml         # Local pre-commit hooks (hygiene + Ruff)
 ├── CONTRIBUTING.md
+├── docker-compose.yml              # Root Compose orchestrator (includes module stacks)
 ├── LICENSE
 ├── Makefile                        # Developer task runner (help, check, status)
 ├── pyproject.toml                  # Python metadata, Ruff & pytest configuration
