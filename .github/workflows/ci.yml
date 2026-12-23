@@ -43,10 +43,10 @@ jobs:
 
       - name: Validate Docker Compose config (if present)
         run: |
-          if [ -f docker-compose.yml ]; then
-            docker compose -f docker-compose.yml config --quiet
+          if [ -f infrastructure/docker-compose.yml ]; then
+            docker compose -f infrastructure/docker-compose.yml config --quiet
           else
-            echo "No root docker-compose.yml yet; skipping."
+            echo "No infrastructure/docker-compose.yml yet; skipping."
           fi
 
       - name: Lint shell scripts (if present)
