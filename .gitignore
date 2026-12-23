@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local environment & secrets (commit .env.example only)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Local runtime & temporary artifacts
+data/
+tmp/
+*.log
