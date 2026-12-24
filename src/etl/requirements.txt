@@ -1,0 +1,4 @@
+boto3==1.36.26
+duckdb==1.2.1
+psycopg[binary]==3.2.6
+pyarrow==19.0.1
