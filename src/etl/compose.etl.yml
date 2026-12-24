@@ -1,0 +1,32 @@
+networks:
+  lakehouse-net:
+    name: lakehouse-net
+    driver: bridge
+
+volumes:
+  shared-metrics:
+
+services:
+  etl-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: etl-runner
+    environment:
+      S3_ENDPOINT: http://seaweed-s3:8333
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-replace_with_s3_access_key}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-replace_with_s3_secret_key}
+      POSTGRES_HOST: lakehouse-timescaledb
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: ${POSTGRES_DB:-lakehouse}
+      POSTGRES_USER: ${POSTGRES_USER:-lakehouse_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-replace_with_db_password}
+      HOT_DAYS: ${HOT_DAYS:-30}
+      WARM_DAYS: ${WARM_DAYS:-180}
+      REFERENCE_DATE: ${REFERENCE_DATE:-2026-12-22}
+      METRICS_DIR: /app/metrics
+    volumes:
+      - shared-metrics:/app/metrics
+    networks:
+      - lakehouse-net
+    restart: "no"

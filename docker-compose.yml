@@ -3,7 +3,7 @@ name: medallion-storage-lab
 include:
   - path: ./infrastructure/seaweedfs/compose.seaweedfs.yml
   - path: ./infrastructure/postgres/compose.timescaledb.yml
-  # - path: ./src/etl/compose.etl.yml                                # feat/revenue-medallion-etl
+  - path: ./src/etl/compose.etl.yml
   # - path: ./infrastructure/observability/compose.observability.yml  # infra/observability-stack
 
 networks:
