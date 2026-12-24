@@ -1,4 +1,4 @@
-.PHONY: help check status init-env compose-check up down ps logs
+.PHONY: help check status init-env compose-check up down ps logs etl-run
 
 COMPOSE_FILE := docker-compose.yml
 ENV_FLAG := $(if $(wildcard .env),--env-file .env,)
@@ -39,3 +39,6 @@ ps: ## List Docker Compose container status
 
 logs: ## Show recent Docker Compose logs
 	docker compose $(ENV_FLAG) -f $(COMPOSE_FILE) logs --tail=50
+
+etl-run: ## Build and run the revenue Medallion ETL pipeline
+	docker compose $(ENV_FLAG) -f $(COMPOSE_FILE) run --rm --build etl-runner
