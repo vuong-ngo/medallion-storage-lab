@@ -1,4 +1,4 @@
-.PHONY: help check status init-env compose-check up down ps logs etl-run
+.PHONY: help check status init-env compose-check up down ps logs etl-run tier-run pipeline-all
 
 COMPOSE_FILE := docker-compose.yml
 ENV_FLAG := $(if $(wildcard .env),--env-file .env,)
@@ -42,3 +42,8 @@ logs: ## Show recent Docker Compose logs
 
 etl-run: ## Build and run the revenue Medallion ETL pipeline
 	docker compose $(ENV_FLAG) -f $(COMPOSE_FILE) run --rm --build etl-runner
+
+tier-run: ## Run 3-tier Hot/Warm/Cold lifecycle migration and benchmarks
+	docker compose $(ENV_FLAG) -f $(COMPOSE_FILE) run --rm --build etl-runner python3 -m etl.run_tiering
+
+pipeline-all: etl-run tier-run ## Run full Medallion ETL followed by 3-tier migration and benchmarks
